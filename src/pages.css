@@ -1,0 +1,77 @@
+/*
+  Every artist's homepage. Shared bones first, then one theme each.
+  To give someone new a page: add them in content.js and add a .page-<id> block here.
+*/
+.page { min-height: 100%; padding: 22px clamp(14px, 2vw, 28px) 18px; text-align: center; font-size: 17px; --link: var(--blue); }
+.page > * + * { margin-top: 18px; }
+.page h2 { font: italic clamp(44px, 6.2vw, 100px)/.9 var(--pix); }
+.page .gif { height: clamp(130px, 25vh, 230px); max-width: 100%; object-fit: contain; image-rendering: pixelated; }
+.page .role { font-size: 19px; }
+.page .did { display: inline-block; text-align: left; font: italic clamp(20px, 1.9vw, 27px)/1.25 var(--pix); }
+.page .did li { display: flex; align-items: center; gap: 12px; }
+.page .did img { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
+.page .clip { display: block; width: 100%; text-align: left; position: relative; }
+.page .clip img, .page figure img { display: block; width: 100%; height: auto; border: 4px ridge var(--face); }
+.page .clip .btn { position: absolute; left: 18px; top: 18px; }
+.page .clip:hover .btn { background: var(--red); color: #fff; }
+.page .clip span:last-child, .page figcaption { display: block; margin-top: 8px; }
+.page figure { margin-inline: 0; }
+.page a { color: var(--link); font-size: 19px; }
+.page .soon { border: 6px solid transparent; border-image: repeating-linear-gradient(-45deg, #f7d11e 0 10px, #111 10px 20px) 6; background: #111; color: #f7d11e; padding: 18px; }
+.page .soon b { display: block; font: italic clamp(28px, 3.2vw, 46px)/1 var(--pix); }
+.page .rule { height: 12px; }
+.page .crawl { overflow: hidden; white-space: nowrap; font: italic 24px/1.5 var(--pix); }
+.page .crawl span { display: inline-block; animation: crawl 16s linear infinite; }
+@keyframes crawl { to { transform: translateX(-50%); } }
+.page .ring { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; background: var(--face); color: var(--ink); box-shadow: var(--out); padding: 12px; }
+.page .ring p { flex-basis: 100%; }
+.page .count { font-size: 15px; }
+
+/* a page left alone is still a page */
+.page { background: #fffaf4; }
+
+.page-knxwledge { background: radial-gradient(circle, #111 0 2px, transparent 2.5px) 0 0 / 14px 14px, #f1ece1; }
+.page-knxwledge h2 { background: #111; color: #f1ece1; border: 5px solid #111; outline: 4px solid #f1ece1; outline-offset: -9px; padding: 20px 10px 16px; border-radius: 14px; }
+.page-knxwledge .rule { background: repeating-linear-gradient(90deg, #111 0 12px, #f1ece1 12px 24px) 0 0 / 24px 6px repeat-x, repeating-linear-gradient(90deg, #f1ece1 0 12px, #111 12px 24px) 0 6px / 24px 6px repeat-x; }
+.page-knxwledge :is(.did, .role, .crawl, figcaption, .count) { background: #f1ece1; padding: 4px 12px; }
+.page-knxwledge .crawl { background: #e98a8a; }
+
+.page-father { background: #fff; --link: #000; }
+.page-father { background-image: radial-gradient(circle at 53% 52%, #fff 0 1.5px, #000 2px 5px, #fff 5.5px 8px, #000 8.5px 9px, #fff 9.5px 15px, #000 15.5px 17px, transparent 17.5px); background-size: 58px 58px; }
+.page-father h2 { background: #000; color: #fff; padding: 14px; }
+.page-father .rule { background: repeating-linear-gradient(135deg, #000 0 3px, #fff 3px 6px); }
+.page-father :is(.crawl, .count) { background: #fff; border: 3px solid #000; }
+.page-father .gif { background: #fff; border: 3px solid #000; padding: 6px 40px; }
+.page-father .clip { background: #fff; padding: 8px; border: 3px solid #000; }
+
+.page-zack-fox { --link: #1155cc; color: #274e13; background: linear-gradient(#b7cda9 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, #b7cda9 1px, transparent 1px) 0 0 / 108px 100%, #e6f0dd; }
+.page-zack-fox h2 { background: #274e13; color: #e6f0dd; margin-inline: calc(-1 * clamp(14px, 2vw, 28px)); padding: 18px 0 14px; font-style: normal; }
+.page-zack-fox .rule { background: #274e13; }
+.page-zack-fox .crawl { background: #4285f4; color: #fff; }
+.page-zack-fox .clip { background: #e6f0dd; }
+.page-zack-fox .count { color: #d60000; background: #e6f0dd; }
+
+.page-devin-morrison { --link: #ffe3cf; color: #ffeee2; background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 46px 61px, radial-gradient(circle, #ffd7e2 0 1px, transparent 1.5px) 21px 33px / 71px 47px, linear-gradient(#1c1442, #5c3379 45%, #e07590 80%, #ffcca8); }
+.page-devin-morrison h2 { color: #ffeee2; text-shadow: 0 0 22px #ff9db5, 4px 4px #3a1f5e; }
+.page-devin-morrison .rule { background: radial-gradient(circle at 6px 6px, transparent 5px, #ffeee2 5.5px) 0 0 / 24px 12px; mask: radial-gradient(circle at 10px 6px, #000 5.5px, transparent 6px) 0 0 / 24px 12px; }
+.page-devin-morrison .count { color: #3a1f5e; }
+
+.page-ethereal { --link: #58ffa4; color: #58ffa4; background: linear-gradient(135deg, #0c2b1b 25%, transparent 25%) -14px 0 / 28px 28px, linear-gradient(225deg, #0c2b1b 25%, transparent 25%) -14px 0 / 28px 28px, #050807; }
+.page-ethereal h2 { color: #050807; background: #58ffa4; padding: 18px 10px 24px; clip-path: polygon(0 12%, 8% 0, 16% 10%, 26% 0, 38% 9%, 50% 0, 63% 10%, 74% 0, 86% 11%, 100% 0, 97% 88%, 88% 100%, 78% 90%, 66% 100%, 54% 89%, 41% 100%, 30% 90%, 19% 100%, 9% 90%, 2% 100%); }
+.page-ethereal .rule { background: linear-gradient(135deg, #58ffa4 50%, transparent 50%) 0 0 / 14px 12px, linear-gradient(225deg, #58ffa4 50%, transparent 50%) 0 0 / 14px 12px; }
+
+.page-erick-the-architect { --link: #fff; color: #fff; background: radial-gradient(ellipse 34px 9px at 50% 0, transparent 60%, #57c4d1 62% 68%, transparent 70%) 0 0 / 64px 26px, radial-gradient(ellipse 34px 9px at 50% 0, transparent 60%, #2f9fb4 62% 68%, transparent 70%) 32px 13px / 64px 26px, #0f6f8d; }
+.page-erick-the-architect h2 { text-shadow: 3px 3px #053a55, 6px 6px #053a55; }
+.page-erick-the-architect .rule { background: repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 14px); }
+.page-erick-the-architect :is(.role, .did, .count, figcaption) { background: #053a55; padding: 4px 12px; }
+
+.page-cory-henry { --link: #6b1f0c; color: #4b2c12; background: repeating-radial-gradient(circle at 50% 110%, #d8a56e 0 34px, #f3dcb3 34px 68px, #82823a 68px 102px, #b5532b 102px 136px, #efb34f 136px 170px); }
+.page-cory-henry h2 { color: #fff4dc; background: #b98455; border: 7px solid #6f6f2e; border-radius: 60px; padding: 18px 20px 14px; text-shadow: 3px 3px #6b3a1c; }
+.page-cory-henry :is(.crawl, .count) { background: #f3dcb3; padding: 6px 14px; }
+.page-cory-henry .gif { background: #f3dcb3; padding: 14px 20px; border: 5px solid #6f6f2e; height: auto; width: min(420px, 100%); }
+.page-cory-henry .rule { background: repeating-linear-gradient(90deg, #6f6f2e 0 16px, #fff4dc 16px 22px); }
+
+.page-dom-mclennon { --link: #fff; color: #fff; background: repeating-radial-gradient(circle at 50% 210px, #0a0a0a 0 20px, #242424 20px 22px, #0a0a0a 22px 34px, #171717 34px 44px); }
+.page-dom-mclennon h2 { border: solid #fff; border-width: 3px 0; padding: 16px 0 12px; background: #0a0a0a; }
+.page-dom-mclennon .rule { background: linear-gradient(#fff, #fff) 0 50% / 100% 2px no-repeat; }
+@media (prefers-reduced-motion: reduce) { .page .crawl span { animation: none; } }

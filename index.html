@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tripp Too Much</title>
+<meta name="claude:search" content="Interactive 3D portfolio for a video editor, broadcaster and DJ, built like a strange 1990s computer desktop. A living swiss army knife with cartoon eyes folds out its tools as you scroll: spinning artist emblems, a wall of video monitors, a turntable you can scratch, merch on hooks, a double helix of all the work and an antenna. Pointing at an artist changes the wallpaper, and each one has a retro homepage.">
+<meta name="description" content="Tripp is a broadcasting specialist, editor, DJ and swiss army knife of a creative based out of North Atlanta.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Tripp Too Much">
+<meta property="og:description" content="Inspector Gadget.">
+<link rel="icon" href="%BASE_URL%favicon.png">
+<link rel="stylesheet" href="/src/styles.css">
+<link rel="stylesheet" href="/src/pages.css">
+</head>
+<body>
+<canvas id="tv" aria-hidden="true"></canvas>
+<div id="boot">
+  <p>TRIPP-OS 4.04</p>
+  <p>Unfolding tools <span id="pct">0%</span></p>
+  <p id="blocks" aria-hidden="true"></p>
+</div>
+
+<header id="bar">
+  <button id="start" type="button" aria-expanded="false" aria-controls="menu"><img src="%BASE_URL%favicon.png" alt="" width="30" height="30"><span>TRIPPTOOMUCH</span></button>
+  <nav aria-label="Programs">
+    <a href="#people">People</a>
+    <a href="#watch">Watch</a>
+    <a href="#mixes">Mixes</a>
+    <a href="#merch">Merch</a>
+    <a href="#helix">Helix</a>
+    <a href="#tripp">Tripp</a>
+  </nav>
+  <button id="fx" type="button" aria-pressed="false">Sound off</button>
+  <time id="clock" aria-hidden="true">00:00:00</time>
+</header>
+<div id="menu" class="win" hidden>
+  <ul id="menu-links"></ul>
+  <button type="button" id="shutdown">Shut down...</button>
+</div>
+
+<main>
+  <section id="people">
+    <div class="cap">
+      <div class="say" id="hello">
+        <h1>Hello, I'm Tripp-</h1>
+        <p>a broadcasting specialist, editor, DJ, swiss army knife of a creative based out of North Atlanta.</p>
+      </div>
+      <div class="say" id="who" hidden>
+        <h2 id="who-name"></h2>
+        <p id="who-role"></p>
+      </div>
+    </div>
+    <ul class="keys" id="people-keys" aria-label="People Tripp has worked with"></ul>
+  </section>
+
+  <section id="watch">
+    <h2 class="vh">Watch</h2>
+    <div class="cap"><p class="say line" id="now-line">Point at a screen. Click to play it.</p></div>
+    <ul class="keys" id="watch-keys" aria-label="Videos"></ul>
+    <div id="banks" hidden><button type="button" class="btn" id="bank-prev">Previous</button><span class="say line" id="bank-no"></span><button type="button" class="btn" id="bank-next">More videos</button></div>
+  </section>
+
+  <section id="mixes">
+    <div id="sheet" class="win">
+      <h2 class="tb">Mixes.xls</h2>
+      <div class="fx"><i>fx</i><output id="formula">=PICK("a mix")</output></div>
+      <table>
+        <thead><tr><th scope="col"><span class="vh">Row</span></th><th scope="col">Mix</th><th scope="col">Date</th><th scope="col">Length</th><th scope="col">Notes</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="seek"><label class="vh" for="seek">Position in mix</label><input id="seek" type="range" min="0" max="1000" value="0" disabled><span id="pos">0:00</span></div>
+      <p class="status">Grab the record to scratch it.</p>
+    </div>
+  </section>
+
+  <section id="merch">
+    <h2 class="vh">Merch</h2>
+    <ul id="shelf"></ul>
+  </section>
+
+  <section id="helix">
+    <h2 class="vh">Helix: everyone and everything</h2>
+    <div class="cap"><p class="say line" id="gene">Red strand is the people. Peach strand is the work. Drag to spin it.</p></div>
+    <ul class="keys" id="helix-keys" aria-label="Everyone and everything"></ul>
+  </section>
+
+  <section id="tripp">
+    <div id="card" class="win">
+      <h2 class="tb">About Tripp</h2>
+      <div class="body">
+        <h3>Swiss army knife of a creative</h3>
+        <p>Generally proficient in troubleshooting and Audio/Video technical solutions. I enjoy doing exceptional work with cool people and helping make good ideas happen.</p>
+        <p>Welcoming inspiring broadcasting endeavors, both real-time and post-production work of all sorts, and anything ambitious that I could serve as an asset for (animated flyers, visualizers, etc.)</p>
+        <ul class="skills"><li>Broadcast production</li><li>Creative direction</li><li>Graphic design</li><li>Live visuals</li><li>OBS</li></ul>
+        <p class="mail">Email for business inquiries:<br><a id="mail"></a></p>
+        <ul class="links" id="links"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="channel" class="win" aria-labelledby="ch-name">
+  <div class="tb"><span>Tripp Explorer</span><button type="button" id="ch-close" aria-label="Close page">&#10005;</button></div>
+  <div class="tools"><button type="button" class="btn" id="ch-prev" aria-label="Previous page">&#9664;</button><button type="button" class="btn" id="ch-next" aria-label="Next page">&#9654;</button><output id="ch-url"></output></div>
+  <div id="ch-page"></div>
+</dialog>
+
+<dialog id="theater" aria-labelledby="th-title">
+  <div id="th-frame"></div>
+  <div id="th-foot">
+    <div><h2 id="th-title"></h2><p id="th-credit"></p></div>
+    <div class="row"><button type="button" class="btn" id="th-prev" aria-label="Previous video">&#9664;</button><button type="button" class="btn" id="th-next" aria-label="Next video">&#9654;</button><a class="btn" id="th-yt" target="_blank" rel="noopener">On YouTube</a><button type="button" class="btn red" id="th-close">Close</button></div>
+  </div>
+</dialog>
+
+<button id="off" type="button" hidden><span>It is now safe to turn off your computer.<br>Or click to come back.</span></button>
+<noscript><p>This site runs on JavaScript. Email tripptoomuch@gmail.com.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
